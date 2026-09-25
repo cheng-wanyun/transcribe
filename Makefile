@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help doctor setup dev build start preview check release clean
+.PHONY: help doctor setup dev build mac start preview check release clean
 
 help: ## show this help
 	@awk 'BEGIN {FS = ":.*?## "; printf "\n\033[1mUsage:\033[0m make \033[36m<target>\033[0m\n\n\033[1mTargets:\033[0m\n"} \
@@ -17,6 +17,9 @@ dev: ## start the dev server on :5173
 
 build: ## build release archives for every platform into dist/
 	@bash scripts/build.sh
+
+mac: ## build the desktop app and install it into /Applications
+	@bash scripts/mac.sh
 
 start: ## run the production server from build/
 	@pnpm start

@@ -6,6 +6,34 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **A proper macOS installer.** The `.dmg` now opens to a styled window: drag
+  Transcribe onto Applications. `make mac` builds it and installs the app
+  straight into /Applications on this Mac.
+- **The Mac app transcribes on the Apple Silicon GPU.** Whisper now runs
+  through Metal with flash attention instead of on the CPU: a 2:50 clip went
+  from ~37 s to ~15 s on an M1 Pro, with identical output. The very first run
+  after installing spends a few extra seconds compiling GPU shaders.
+
+### Fixed
+
+- **"App is damaged" on Apple Silicon.** macOS builds are now ad-hoc signed,
+  so they run instead of being blocked outright.
+- **Desktop and mobile runs no longer "stop before they finish".** Whisper
+  completed, but a transcript over 8 KB (anything past a minute or so of
+  speech) reached the UI after the run had already closed, so it was thrown
+  away. The result now comes back with the run itself. Translations had the
+  same bug.
+- **The Mac app no longer crawls when its window is hidden.** macOS App Nap
+  throttled the whole process as soon as Transcribe was covered or minimised
+  — a transcription ran 3x slower and a 5-second translation stalled for
+  minutes. Runs and downloads now opt out of App Nap while they're working.
+- **Cancelling mid-run is logged as a cancel,** not as "Generic whisper error
+  -6".
+- **History playback in the app loads faster.** Cached audio crosses to the
+  player as raw bytes instead of a JSON number array ~4× its size.
+
 ## [0.4.0] — 2026-08-02
 
 ### Added

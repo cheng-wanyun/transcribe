@@ -176,6 +176,12 @@ pub fn cancel_run(state: State<'_, AppState>, run_id: String) {
     }
 }
 
+/// Open a link in the device's real browser — see `crate::browser`.
+#[tauri::command]
+pub fn open_external(app: tauri::AppHandle, url: String) -> Result<()> {
+    crate::browser::open(&app, &url)
+}
+
 #[tauri::command]
 pub fn logs_recent() -> Vec<logs::Entry> {
     logs::recent()
@@ -219,14 +225,18 @@ pub fn job_audio_ready(state: State<'_, AppState>, job_id: String) -> bool {
 
 /// The decoded audio, for the history screen's player. Returned as bytes for
 /// the frontend to wrap in a blob URL — the same role `/api/audio` plays on the
-/// web, and it keeps the cache directory out of the webview's reach.
+/// web, and it keeps the cache directory out of the webview's reach. A raw
+/// `Response` arrives as an ArrayBuffer; a `Vec<u8>` would be serialised as a
+/// JSON array of numbers, ~4x the WAV's size.
 #[tauri::command]
-pub fn job_audio(state: State<'_, AppState>, job_id: String) -> Result<Vec<u8>> {
+pub fn job_audio(state: State<'_, AppState>, job_id: String) -> Result<tauri::ipc::Response> {
     let job = state
         .jobs
         .get(&job_id)
         .ok_or_else(|| EngineError::msg("That audio has expired."))?;
-    std::fs::read(&job.wav).map_err(|e| EngineError::msg(format!("Could not read the audio: {e}")))
+    std::fs::read(&job.wav)
+        .map(tauri::ipc::Response::new)
+        .map_err(|e| EngineError::msg(format!("Could not read the audio: {e}")))
 }
 
 /// Turn whatever the picker produced into an open file.
@@ -261,7 +271,7 @@ pub async fn transcribe(
     path: String,
     language: String,
     on_event: Channel<ProgressEvent>,
-) -> Result<()> {
+) -> Result<ProgressEvent> {
     let _keep = KeepAwake::new(&app, "Transcribing");
     logs::info("engine", format!("transcribe: {path} (language {language})"));
     let started = std::time::Instant::now();
@@ -280,11 +290,14 @@ pub async fn transcribe(
                     started.elapsed().as_secs_f64()
                 ),
             );
-            let _ = on_event.send(ProgressEvent::Done {
+            // Returned rather than sent on the channel: a channel message over
+            // 8 KB is delivered by a second async fetch, which lands after the
+            // command has resolved — and the frontend closes the run on
+            // resolve, so a full transcript was silently dropped.
+            Ok(ProgressEvent::Done {
                 language: transcript.language,
                 segments: transcript.segments,
-            });
-            Ok(())
+            })
         }
         Err(e) => {
             // Cancellation is the user's doing, not a failure to report.
@@ -411,7 +424,7 @@ pub async fn translate(
     run_id: String,
     job_id: String,
     on_event: Channel<ProgressEvent>,
-) -> Result<()> {
+) -> Result<ProgressEvent> {
     let _keep = KeepAwake::new(&app, "Translating");
     logs::info("engine", format!("translate: job {job_id}"));
     let started = std::time::Instant::now();
@@ -430,11 +443,14 @@ pub async fn translate(
                     started.elapsed().as_secs_f64()
                 ),
             );
-            let _ = on_event.send(ProgressEvent::Done {
+            // Returned rather than sent on the channel: a channel message over
+            // 8 KB is delivered by a second async fetch, which lands after the
+            // command has resolved — and the frontend closes the run on
+            // resolve, so a full transcript was silently dropped.
+            Ok(ProgressEvent::Done {
                 language: transcript.language,
                 segments: transcript.segments,
-            });
-            Ok(())
+            })
         }
         Err(e) => {
             if !matches!(e, EngineError::Cancelled) {

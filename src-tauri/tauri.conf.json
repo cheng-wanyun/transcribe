@@ -32,7 +32,14 @@
     "targets": "all",
     "category": "Productivity",
     "macOS": {
-      "minimumSystemVersion": "10.15"
+      "minimumSystemVersion": "10.15",
+      "signingIdentity": "-",
+      "dmg": {
+        "background": "dmg/background.tiff",
+        "windowSize": { "width": 660, "height": 400 },
+        "appPosition": { "x": 180, "y": 170 },
+        "applicationFolderPosition": { "x": 480, "y": 170 }
+      }
     },
     "shortDescription": "On-device transcription",
     "longDescription": "Pick a video or audio file and get a transcript in any language. Everything runs on the device with whisper.cpp — nothing is uploaded.",

@@ -37,6 +37,16 @@ futures-util = "0.3"
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
 
+# App Nap opt-out for the length of a run — see keepalive.rs. Both are already
+# in the tree through tauri; these just name the Foundation bits we call.
+[target.'cfg(target_os = "macos")'.dependencies]
+# Run whisper on the Apple Silicon GPU. The shaders are embedded in the binary
+# (GGML_METAL_EMBED_LIBRARY), so there is no .metallib to bundle; a Mac
+# without a usable Metal device falls back to the CPU on its own.
+whisper-rs = { version = "0.16", features = ["metal"] }
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSObject", "NSProcessInfo", "NSString"] }
+
 [profile.release]
 # whisper.cpp inference is the whole product, so favour speed over build time,
 # and strip symbols — the mobile bundles carry a large model alongside them.

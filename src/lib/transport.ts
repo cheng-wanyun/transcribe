@@ -292,8 +292,12 @@ function invokeRun(command: string, args: Record<string, unknown>): Run {
 			const { invoke, Channel } = await import('@tauri-apps/api/core');
 			const channel = new Channel<ProgressEvent>();
 			channel.onmessage = (event) => queue.push(event);
-			// Resolves when the run ends; the events have already been pushed.
-			await invoke(command, { ...args, onEvent: channel });
+			// Resolves with the run's `done` event. It can't ride the channel:
+			// Tauri delivers channel messages over 8 KB by a second async fetch,
+			// which lands after this resolves and the queue has closed — so a
+			// full transcript was dropped and the run looked like it died.
+			const done = await invoke<ProgressEvent | null>(command, { ...args, onEvent: channel });
+			if (done) queue.push(done);
 		} catch (e) {
 			const message = e instanceof Error ? e.message : String(e);
 			// Rust reports a cancel as an error too, but the engine has already
@@ -330,8 +334,8 @@ export async function jobAudio(jobId: string): Promise<string | null> {
 		try {
 			const ready = await invoke<boolean>('job_audio_ready', { jobId });
 			if (!ready) return null;
-			const bytes = await invoke<number[]>('job_audio', { jobId });
-			return URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'audio/wav' }));
+			const bytes = await invoke<ArrayBuffer>('job_audio', { jobId });
+			return URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
 		} catch {
 			return null;
 		}

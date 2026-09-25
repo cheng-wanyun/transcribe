@@ -63,7 +63,13 @@ pub fn run(
     crate::logs::info("whisper", format!("loading {model_name} ({threads} threads)"));
     let loading = std::time::Instant::now();
 
-    let ctx = WhisperContext::new_with_params(opts.model, WhisperContextParameters::default())
+    let mut cparams = WhisperContextParameters::default();
+    // On macOS whisper runs on the GPU (the `metal` feature, Cargo.toml), where
+    // flash attention cut a 2:50 clip from ~18 s to ~15 s with identical output
+    // and word timings. It only conflicts with DTW timestamps, which we don't
+    // use. Left off elsewhere: untested on the phones' CPU path.
+    cparams.flash_attn(cfg!(target_os = "macos"));
+    let ctx = WhisperContext::new_with_params(opts.model, cparams)
         .map_err(|e| {
             // The most common way this fails on a phone is the OS refusing the
             // memory the model needs — name the model so the log says which.
@@ -116,15 +122,15 @@ pub fn run(
         params.set_abort_callback_safe(callback);
     }
 
-    state
-        .full(params, samples)
-        .map_err(|e| EngineError::msg(format!("Transcription failed. {e}")))?;
+    let outcome = state.full(params, samples);
 
-    // whisper.cpp returns Ok with whatever it had when the abort callback
-    // stopped it, so cancellation has to be re-checked rather than inferred.
+    // An abort can surface either way: mid-encode whisper.cpp fails with a
+    // generic -6, mid-decode it returns Ok with whatever it had. So the flag,
+    // not the result, decides whether this was a cancel.
     if cancel.load(Ordering::Relaxed) {
         return Err(EngineError::Cancelled);
     }
+    outcome.map_err(|e| EngineError::msg(format!("Transcription failed. {e}")))?;
     progress.store(100, Ordering::Relaxed);
 
     let mut segments = Vec::new();
