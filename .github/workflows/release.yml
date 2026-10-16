@@ -76,7 +76,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: 'Transcrape ${{ github.ref_name }}'
+          releaseName: 'Transcribe ${{ github.ref_name }}'
           releaseDraft: true
           args: ${{ matrix.args }}
 

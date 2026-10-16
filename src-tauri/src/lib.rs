@@ -1,6 +1,6 @@
-//! Transcrape as a native app.
+//! Transcribe as a native app.
 //!
-//! The web build of transcrape is a Node server that shells out to `ffmpeg` and
+//! The web build of Transcribe is a Node server that shells out to `ffmpeg` and
 //! `whisper-cli`. Neither is available here: Tauri's mobile targets have no Node
 //! runtime, and iOS forbids spawning child processes outright, so the engine is
 //! reimplemented in-process — see the `engine` module.
@@ -71,5 +71,5 @@ pub fn run() {
             commands::open_external,
         ])
         .run(tauri::generate_context!())
-        .expect("failed to start transcrape");
+        .expect("failed to start Transcribe");
 }

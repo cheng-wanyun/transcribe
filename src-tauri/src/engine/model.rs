@@ -44,7 +44,7 @@ pub enum ModelId {
     LargeV3,
 }
 
-/// What transcrape has always used, and still the right default on a desktop.
+/// What Transcribe has always used, and still the right default on a desktop.
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub const DEFAULT_MODEL: ModelId = ModelId::LargeV3Turbo;
 

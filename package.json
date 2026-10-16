@@ -1,5 +1,5 @@
 {
-	"name": "transcrape",
+	"name": "transcribe",
 	"version": "0.4.0",
 	"description": "On-device video and audio transcription, powered by whisper.cpp",
 	"license": "MIT",
@@ -29,7 +29,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
-		"build:app": "TRANSCRAPE_TARGET=app vite build",
+		"build:app": "TRANSCRIBE_TARGET=app vite build",
 		"preview": "vite preview",
 		"start": "node build/index.js",
 		"tauri": "tauri",

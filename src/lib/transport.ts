@@ -1,5 +1,5 @@
 /**
- * The one place that knows whether transcrape is talking to a server or to Rust.
+ * The one place that knows whether Transcribe is talking to a server or to Rust.
  *
  * There are two backends behind identical screens. The **server** build reaches
  * a Node process over `fetch`, and a run is a long POST streaming NDJSON. The

@@ -1,5 +1,5 @@
 /**
- * The Whisper models transcrape can download, and what picking one costs you.
+ * The Whisper models Transcribe can download, and what picking one costs you.
  *
  * Shared by the browser and the server on purpose: the picker in the UI and the
  * download on disk have to agree on file names and sizes, and a second copy of
@@ -89,7 +89,7 @@ export const MODELS: Model[] = [
 	}
 ];
 
-/** What transcrape has always used, and still the right default on a desktop. */
+/** What Transcribe has always used, and still the right default on a desktop. */
 export const DEFAULT_MODEL: ModelId = 'large-v3-turbo';
 
 /**

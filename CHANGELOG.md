@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+Renamed to Transcribe (was Transcrape). Binary, crate and release-asset names keep the old `transcrape` prefix for install continuity.
+
 ### Added
 
 - **A proper macOS installer.** The `.dmg` now opens to a styled window: drag

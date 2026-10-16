@@ -1,6 +1,6 @@
 //! The transcription engine, reimplemented for the app build.
 //!
-//! The web build of transcrape drives two external binaries: `ffmpeg` decodes
+//! The web build of Transcribe drives two external binaries: `ffmpeg` decodes
 //! the source file to a 16 kHz mono WAV, and `whisper-cli` transcribes it. An
 //! app can't do that. Tauri's mobile targets have no Node runtime to spawn them
 //! from, and iOS forbids spawning child processes at all, so both jobs move

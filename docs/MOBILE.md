@@ -1,4 +1,4 @@
-# Transcrape on phones
+# Transcribe on phones
 
 The mobile apps are the same SvelteKit frontend as the web build, wrapped in
 [Tauri v2](https://v2.tauri.app), with the transcription engine reimplemented in

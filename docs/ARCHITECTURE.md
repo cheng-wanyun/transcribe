@@ -1,6 +1,6 @@
 # Architecture
 
-Transcrape is a SvelteKit app that runs on the same machine as the person using
+Transcribe is a SvelteKit app that runs on the same machine as the person using
 it, shipped as two products off one codebase:
 
 - The **server build** (`pnpm build`, adapter-node): a local web server that

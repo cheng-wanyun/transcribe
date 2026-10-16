@@ -6,7 +6,7 @@ Thanks for taking a look. Issues and pull requests are welcome.
 
 ```sh
 git clone https://github.com/morethancoder/transcribe.git
-cd transcrape
+cd transcribe
 make setup   # checks node, pnpm, ffmpeg, whisper-cli — then installs deps
 make dev
 ```
@@ -70,7 +70,7 @@ and watches CI until the release is public. Conventions it encodes:
 
 ## Scope
 
-Transcrape is deliberately a local, single-user tool. Changes that assume a
+Transcribe is deliberately a local, single-user tool. Changes that assume a
 shared server, multiple users, or a hosted deployment are out of scope — the job
 registry is an in-memory `Map` and history lives in localStorage precisely
 because there's nothing to coordinate.

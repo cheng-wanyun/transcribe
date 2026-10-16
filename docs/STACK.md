@@ -14,7 +14,7 @@ pieces fit; this is just the inventory.
 
 ## Two builds from one codebase
 
-`TRANSCRAPE_TARGET=app` at build time flips the SvelteKit adapter:
+`TRANSCRIBE_TARGET=app` at build time flips the SvelteKit adapter:
 
 | | Web/server build | App build (desktop + Android) |
 | --- | --- | --- |

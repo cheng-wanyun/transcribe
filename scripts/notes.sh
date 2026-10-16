@@ -36,7 +36,7 @@ https://github.com/ggml-org/whisper.cpp/releases and point `WHISPER_CLI` at
 esac
 
 cat <<EOF
-# Transcrape $version — $platform
+# Transcribe $version — $platform
 
 ## 1. Install Node
 

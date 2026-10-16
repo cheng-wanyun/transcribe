@@ -1,5 +1,5 @@
 @echo off
-rem Transcrape launcher - unpacked next to build\, run it from anywhere.
+rem Transcribe launcher - unpacked next to build\, run it from anywhere.
 setlocal
 cd /d "%~dp0"
 
@@ -14,5 +14,5 @@ if "%PORT%"=="" set PORT=5173
 rem Uploads are whole video files; adapter-node's 512 kB default would reject them.
 if "%BODY_SIZE_LIMIT%"=="" set BODY_SIZE_LIMIT=Infinity
 
-echo ==^> Transcrape on http://%HOST%:%PORT%  (ctrl-c to stop)
+echo ==^> Transcribe on http://%HOST%:%PORT%  (ctrl-c to stop)
 node build\index.js

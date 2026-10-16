@@ -52,7 +52,7 @@ if command -v node >/dev/null 2>&1; then
   if [ "$node_major" -ge 22 ]; then
     ok "node $(node -v) meets the >=22 requirement"
   else
-    err "node $(node -v) is too old — transcrape needs 22 or newer"
+    err "node $(node -v) is too old — Transcribe needs 22 or newer"
     fail=1
   fi
 fi

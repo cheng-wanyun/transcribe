@@ -1,4 +1,4 @@
-# Transcrape
+# Transcribe
 
 Local video/audio transcription. Pick a file, get a transcript in any language —
 everything runs on-device with [whisper.cpp](https://github.com/ggml-org/whisper.cpp),

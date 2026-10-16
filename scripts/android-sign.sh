@@ -33,7 +33,7 @@ if [ ! -f "$KEYSTORE" ]; then
   mkdir -p "$KEYSTORE_DIR"
   keytool -genkeypair -keystore "$KEYSTORE" -alias transcrape -keyalg RSA \
     -keysize 4096 -validity 10000 -storepass "$PASS" -keypass "$PASS" \
-    -dname "CN=Transcrape, O=morethancoder" >/dev/null 2>&1
+    -dname "CN=Transcribe, O=morethancoder" >/dev/null 2>&1
   printf 'keyAlias=transcrape\npassword=%s\n' "$PASS" > "$PROPS"
   chmod 600 "$PROPS"
   warn "new keystore generated — back up $KEYSTORE_DIR somewhere safe"
