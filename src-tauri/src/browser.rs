@@ -62,7 +62,7 @@ fn imp(app: &tauri::AppHandle, url: &str) -> Result<()> {
     window
         .with_webview(move |webview| {
             webview.jni_handle().exec(move |env, activity, _webview| {
-                let outcome: Result<(), Box<dyn std::error::Error>> = (|| {
+                let outcome: std::result::Result<(), Box<dyn std::error::Error>> = (|| {
                     let action = env.new_string("android.intent.action.VIEW")?;
                     let uri_text = env.new_string(&url)?;
                     let uri = env
